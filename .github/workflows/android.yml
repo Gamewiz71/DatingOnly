@@ -1,5 +1,8 @@
-name: Build Dating Only APK
-on: [push, workflow_dispatch]
+name: Build Dating Finder APK
+on:
+  push:
+    branches: [dating-finder]
+  workflow_dispatch:
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -18,8 +21,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk DatingOnly-v1.2.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk DatingFinder-v1.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DatingOnly-v1.2
-          path: DatingOnly-v1.2.apk
+          name: DatingFinder-v1.0
+          path: DatingFinder-v1.0.apk
