@@ -18,8 +18,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle --no-daemon :app:assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk DatingOnly-v1.0.apk
+      - run: cp app/build/outputs/apk/debug/app-debug.apk DatingOnly-v1.1.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: DatingOnly-v1.0
-          path: DatingOnly-v1.0.apk
+          name: DatingOnly-v1.1
+          path: DatingOnly-v1.1.apk
